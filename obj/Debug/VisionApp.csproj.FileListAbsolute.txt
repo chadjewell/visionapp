@@ -51,3 +51,4 @@ C:\Users\cjewell\OneDrive - Cognex Corporation\Documents\GitHub\visionapp\obj\De
 C:\Users\cjewell\OneDrive - Cognex Corporation\Documents\GitHub\visionapp\obj\Debug\VisionApp.csproj.Up2Date
 C:\Users\cjewell\OneDrive - Cognex Corporation\Documents\GitHub\visionapp\obj\Debug\VisionApp.exe
 C:\Users\cjewell\OneDrive - Cognex Corporation\Documents\GitHub\visionapp\obj\Debug\VisionApp.pdb
+C:\Users\cjewell\OneDrive - Cognex Corporation\Documents\GitHub\visionapp\obj\Debug\VisionApp.exe.config
