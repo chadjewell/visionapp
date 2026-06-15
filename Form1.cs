@@ -12,18 +12,43 @@ namespace VisionApp
 {
     public partial class Form1 : ComponentFactory.Krypton.Toolkit.KryptonForm
     {
-        string[] names = { "IS2000-640", "IS2000-800", "IS7800-640", "IS7800-800", "IS7801","IS3801", "IS7802", "IS7902", "IS7902P", "IS3803", "IS7905 | D905 | IS3805", "IS3808", "IS9912", "IS3812","IS3804L", "IS3816", "DM260", "DM262", "DM360", "DM362", "DM363", "DM374", "DM375", "DM474", "DM475" };
-        double[] lengthS = { 2.4, 3, 2.88, 3.6, 5.76, 4.968, 7.2, 5.52, 6.62, 7.065, 8.445, 7.781, 14.131, 11.223, 14.131, 14.576, 4.512, 4.8, 3.6, 5.76, 7.2, 7.065, 8.4456, 7.065, 8.4456};
-        double[] lengthP = { 640, 800, 640, 800, 1280, 1440, 1600, 1600, 1920, 2048, 2448, 2840, 4096, 4096, 4096, 5320, 752, 1280, 800, 1280, 1600, 2048, 2448, 2048, 2448 };
+        // Each camera keeps its name, sensor length, and pixel count together
+        // on one line, so a value can never be added to the wrong index.
+        Camera[] cameras =
+        {
+            //          Name                        SensorLength   Pixels
+            new Camera("IS7800-640",                2.88,          640),
+            new Camera("IS7800-800",                3.6,           800),
+            new Camera("IS7801",                    5.76,          1280),            
+            new Camera("IS7802",                    7.2,           1600),
+            new Camera("IS7902",                    5.52,          1600),
+            new Camera("IS7902P",                   6.62,          1920),
+            new Camera("IS9912",                    14.131,        4096),
+            new Camera("IS2800",                    2.016,         720),
+            new Camera("IS2801",                    4.032,         1440),
+            new Camera("IS2802",                    5.376,         1920),
+            new Camera("IS3801",                    4.968,         1440),
+            new Camera("IS3803",                    7.065,         2048),
+            new Camera("IS7905 | D905 | IS3805",    8.445,         2448),
+            new Camera("IS3808",                    7.781,         2840),
+            new Camera("IS3812",                    11.223,        4096),
+            new Camera("IS3804L",                   14.131,        4096),
+            new Camera("IS3816",                    14.576,        5320),
+            new Camera("IS3925",                    14.576,        5320),
+            new Camera("DM290",                     4.968,         1440),
+            new Camera("DM394",                     7.065,         2048),
+            new Camera("DM395",                     8.445,         2448),
+        };
         bool showimage = false;
         bool showimageVA = false;
         bool showimageLens = false;
         public Form1()
         {
             InitializeComponent();
-            LenscbCamS.DataSource = names;
-            IDcbCamS.DataSource = names;
-
+            LenscbCamS.DataSource = cameras;
+            LenscbCamS.DisplayMember = "Name";
+            IDcbCamS.DataSource = cameras;
+            IDcbCamS.DisplayMember = "Name";
         }
 
         private void kryptonGroupBox1_Panel_Paint(object sender, PaintEventArgs e)
@@ -62,7 +87,8 @@ namespace VisionApp
 
         private void LensbtnCalc_Click(object sender, EventArgs e)
         {
-            Insight visionSys = new Insight(lengthS[LenscbCamS.SelectedIndex], names[LenscbCamS.SelectedIndex]);
+            Camera selectedCam = cameras[LenscbCamS.SelectedIndex];
+            Insight visionSys = new Insight(selectedCam.SensorLength, selectedCam.Name);
             try
             {
                 if (LensrbFL.Checked == true && LenscbStd.Checked == false)
@@ -164,7 +190,8 @@ namespace VisionApp
 
         private void IDbtnCalc_Click(object sender, EventArgs e)
         {
-            IDCalcBlur calc = new IDCalcBlur(lengthP[IDcbCamS.SelectedIndex], lengthS[IDcbCamS.SelectedIndex], names[IDcbCamS.SelectedIndex]);
+            Camera selectedCam = cameras[IDcbCamS.SelectedIndex];
+            IDCalcBlur calc = new IDCalcBlur(selectedCam.Pixels, selectedCam.SensorLength, selectedCam.Name);
             double lineSpeed = 1;
             try
             {
